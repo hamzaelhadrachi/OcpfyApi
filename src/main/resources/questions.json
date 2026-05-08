@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "text": "Which are valid Java types?",
+    "options": ["int", "String", "banana", "double"],
+    "correctAnswers": ["int", "String", "double"],
+    "explanation": "int, String, and double are valid Java types. 'banana' is not."
+  },
+  {
+    "id": 2,
+    "text": "Which are primitive types?",
+    "options": ["int", "Integer", "boolean", "String"],
+    "correctAnswers": ["int", "boolean"],
+    "explanation": "int and boolean are primitive types. Integer and String are objects."
+  }
+]

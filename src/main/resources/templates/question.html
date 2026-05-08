@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" href="/style.css">
+<head>
+<meta charset="UTF-8">
+<title>OCPFY</title>
+</head>
+<body>
+	<div class="container">
+		<h2 th:text="'Question ' + ${questionNumber} + '/' + ${totalQuestions}"></h2>
+		<hr>
+		<form action="/exam/v1/next" method="post">
+		
+		    <p th:text="${question.text}"></p>
+		
+		    <div th:each="option : ${question.options}">
+		        <input type="checkbox" name="answers" th:value="${option}">
+		        <span th:text="${option}"></span><br>
+		    </div>
+		
+		    <br>
+		    <button type="submit">Next</button>
+		
+		</form>
+	</div>
+</body>
+</html>

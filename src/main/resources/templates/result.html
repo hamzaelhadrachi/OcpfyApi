@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" href="/style.css">
+<head>
+<meta charset="UTF-8">
+<title>OCPFY</title>
+</head>
+<body>
+	<div class="container">
+		<h1>Exam Finished</h1>
+		
+		<p th:text="'Your score: ' + ${score} + ' / ' + ${total}"></p>
+		<p th:if="${score != total}">Your Wrong Answers Are: </p>
+		
+		<hr>
+		
+		<div th:each="q : ${questions}" >
+			<div th:if="${userAnswers[q.id] != null and 
+		             (userAnswers[q.id].size() != q.correctAnswers.size() 
+		             or !#lists.containsAll(userAnswers[q.id], q.correctAnswers))}">
+		             
+			    <h3 th:text="${q.text}"></h3>
+		
+			    <p>
+			        <strong>Your answer:</strong>
+			        <span th:text="${userAnswers[q.id]}"></span>
+			    </p>
+			
+			    <p>
+			        <strong>Correct answer:</strong>
+			        <span th:text="${q.correctAnswers}"></span>
+			    </p>
+			
+			    <p>
+			             
+			        <strong>Explanation:</strong>
+			        <span th:text="${q.explanation}"></span>
+			    </p>
+			</div>
+		</div>
+		<a href="/" class="btn">
+		  Back to Home
+		</a>
+	</div>
+</body>
+</html>
